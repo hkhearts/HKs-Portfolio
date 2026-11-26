@@ -73,7 +73,9 @@ export default function ProjectsPage() {
               className={`flagship-cell ie ${colors[i % 6]}`}
               style={{ minHeight: "260px", aspectRatio: "auto", padding: "2.25rem 2rem", justifyContent: "space-between" }}>
               <div className="flagship-cell-inner">
-                <div className="flagship-num">{p.year} — {p.category}</div>
+                <div className="flagship-num">
+                  {p.year} — {p.category} {p.associatedOrg ? `· [${p.associatedOrg}]` : ""}
+                </div>
                 <Link href={`/projects/${p.slug}`} style={{ textDecoration: "none", color: "inherit" }}>
                   <div className="flagship-name" style={{ fontSize: "1.75rem" }}>{p.name}</div>
                 </Link>
@@ -88,6 +90,11 @@ export default function ProjectsPage() {
                 <Link href={`/projects/${p.slug}`} className="flagship-link-btn ie">
                   <span>Details ↗</span>
                 </Link>
+                {p.playStore && (
+                  <a href={p.playStore} target="_blank" rel="noopener noreferrer" className="flagship-link-btn ie">
+                    <span>Play Store ↗</span>
+                  </a>
+                )}
                 {p.itch && (
                   <a href={p.itch} target="_blank" rel="noopener noreferrer" className="flagship-link-btn ie">
                     <span>Itch.io ↗</span>
@@ -96,6 +103,11 @@ export default function ProjectsPage() {
                 {p.repo && (
                   <a href={p.repo} target="_blank" rel="noopener noreferrer" className="flagship-link-btn ie">
                     <span>GitHub ↗</span>
+                  </a>
+                )}
+                {p.demo && (
+                  <a href={p.demo} target="_blank" rel="noopener noreferrer" className="flagship-link-btn ie">
+                    <span>Live Demo ↗</span>
                   </a>
                 )}
               </div>

@@ -46,7 +46,7 @@ export default function ProjectDetail({ params }: { params: Promise<{ slug: stri
         <div style={{ padding: "5rem 2.5rem 3rem", borderBottom: "var(--border)", background: "var(--bg)" }}>
           <Link href="/projects" className="hack-detail-back ie">← All Projects</Link>
           <div style={{ fontSize: ".75rem", fontWeight: 900, textTransform: "uppercase", letterSpacing: "2px", opacity: .45, marginBottom: ".5rem" }}>
-            {project.year} — {project.category}
+            {project.year} — {project.category} {project.associatedOrg ? `· [${project.associatedOrg}]` : ""}
           </div>
           <div style={{ fontSize: "clamp(2rem,6vw,4.5rem)", fontWeight: 900, textTransform: "uppercase", letterSpacing: "-.04em", lineHeight: .92, marginBottom: "1.5rem" }}>
             {project.name}
@@ -64,6 +64,11 @@ export default function ProjectDetail({ params }: { params: Promise<{ slug: stri
           </div>
 
           <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem", alignItems: "center" }}>
+            {project.playStore && (
+              <a href={project.playStore} target="_blank" rel="noopener noreferrer" className="contact-btn ie" style={{ textDecoration: "none", backgroundColor: "#01875f", color: "#fff", borderColor: "#01875f" }}>
+                <span>Get on Google Play ↗</span>
+              </a>
+            )}
             {project.itch && (
               <a href={project.itch} target="_blank" rel="noopener noreferrer" className="contact-btn ie" style={{ textDecoration: "none" }}>
                 <span>Play on Itch.io ↗</span>
@@ -72,6 +77,11 @@ export default function ProjectDetail({ params }: { params: Promise<{ slug: stri
             {project.repo && (
               <a href={project.repo} target="_blank" rel="noopener noreferrer" className="contact-btn blue-btn ie" style={{ textDecoration: "none" }}>
                 <span>View on GitHub ↗</span>
+              </a>
+            )}
+            {project.demo && (
+              <a href={project.demo} target="_blank" rel="noopener noreferrer" className="contact-btn ie" style={{ textDecoration: "none" }}>
+                <span>Live Demo ↗</span>
               </a>
             )}
           </div>

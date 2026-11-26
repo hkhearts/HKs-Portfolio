@@ -41,7 +41,7 @@ export default function Home() {
   }, []);
 
   const statsx4 = [...stats, ...stats, ...stats, ...stats];
-  const flagColors = ["blue", "red", "black", "red", "blue", "black"] as const;
+  const flagColors = ["blue", "red", "black", "red", "blue", "black", "blue", "red"] as const;
   const topHacks = hackathonDetails.slice(0, 6);
   const featuredCerts = certificates.slice(0, 6);
 
@@ -74,7 +74,7 @@ export default function Home() {
         <div className="hero-main">
           <img src="/hero.png" alt="Hari Krishnan Portrait" className="portrait-img ie" />
           <div className="hero-content">
-            <h1 className="hero-title ie">Building<br />Immersive<br /><span>Worlds.</span></h1>
+            <h1 className="hero-title ie">Engineering<br />Immersive<br /><span>Worlds.</span></h1>
             <p className="hero-tagline ie">{personalInfo.tagline}</p>
             <div className="hero-badges">
               {personalInfo.roles.map(r => (
@@ -123,33 +123,33 @@ export default function Home() {
           <div className="about-spec-list">
             <div className="about-spec-item">
               <div className="about-spec-label">Core Specialization</div>
-              <div className="about-spec-val">XR, AR/VR &amp; Game Development</div>
+              <div className="about-spec-val">XR, Game Dev &amp; Spatial Computing</div>
             </div>
             <div className="about-spec-item">
               <div className="about-spec-label">Primary Stack</div>
-              <div className="about-spec-val">Unity 3D · C# · Meta XR SDK · AR Foundation</div>
+              <div className="about-spec-val">Unity 3D · C# · WebXR · Meta XR SDK · AR Foundation</div>
             </div>
             <div className="about-spec-item">
-              <div className="about-spec-label">Hardware &amp; Target</div>
-              <div className="about-spec-val">Meta Quest 3 · Mobile AR · Multi-Monitor Simulators</div>
+              <div className="about-spec-label">Professional Experience</div>
+              <div className="about-spec-val">1 Year Junior Developer at 4Friends · Sairam Incubator · Magnion</div>
             </div>
             <div className="about-spec-item">
-              <div className="about-spec-label">Performance Benchmark</div>
-              <div className="about-spec-val">Sustained 72 FPS Standalone VR Runtime</div>
+              <div className="about-spec-label">Target Hardware &amp; Runtimes</div>
+              <div className="about-spec-val">Meta Quest 3 (72 FPS) · WebXR Browsers · Android · Multi-Screen Simulators</div>
             </div>
             <div className="about-spec-item">
-              <div className="about-spec-label">Academics</div>
-              <div className="about-spec-val">B.E. Computer Science &amp; Engg · CGPA 8.41</div>
+              <div className="about-spec-label">Digital Twin &amp; Simulation</div>
+              <div className="about-spec-val">Industrial Disaster Management · Home Telemetry · Energy Systems</div>
             </div>
           </div>
         </div>
       </section>
 
       {/* FLAGSHIP PROJECTS */}
-      <div className="section-title-bar reveal-right" id="work">Featured Projects — XR &amp; Game Dev</div>
+      <div className="section-title-bar reveal-right" id="work">Featured Projects — XR, Game Dev &amp; Simulations</div>
       <div className="flagship-grid reveal-right">
         {flagshipProjects.map((p, i) => (
-          <div key={p.slug} className={`flagship-cell ie ${flagColors[i % 6]} ${i < 2 ? "big" : ""}`}>
+          <div key={p.slug} className={`flagship-cell ie ${flagColors[i % 8]} ${i < 2 ? "big" : ""}`}>
             <div className="flagship-cell-inner">
               <div className="flagship-num">0{i+1} · {p.year} — {p.category}</div>
               <Link href={`/projects/${p.slug}`} style={{ textDecoration: "none", color: "inherit" }}>
@@ -165,6 +165,11 @@ export default function Home() {
                 <Link href={`/projects/${p.slug}`} className="flagship-link-btn ie">
                   <span>Details ↗</span>
                 </Link>
+                {p.playStore && (
+                  <a href={p.playStore} target="_blank" rel="noopener noreferrer" className="flagship-link-btn ie">
+                    <span>Play Store ↗</span>
+                  </a>
+                )}
                 {p.itch && (
                   <a href={p.itch} target="_blank" rel="noopener noreferrer" className="flagship-link-btn ie">
                     <span>Itch.io ↗</span>
@@ -175,6 +180,11 @@ export default function Home() {
                     <span>GitHub ↗</span>
                   </a>
                 )}
+                {p.demo && (
+                  <a href={p.demo} target="_blank" rel="noopener noreferrer" className="flagship-link-btn ie">
+                    <span>Live Demo ↗</span>
+                  </a>
+                )}
               </div>
             </div>
           </div>
@@ -182,7 +192,7 @@ export default function Home() {
       </div>
 
       {/* CLOTHESLINE ALL PROJECTS */}
-      <div className="section-title-bar reveal-left">All Projects — On The Line</div>
+      <div className="section-title-bar reveal-left">All Projects — On The Line ({allProjects.length} Works)</div>
       <section className="clothesline-section reveal-scale">
         <div className="clothesline-wrapper">
           <div className="rope-line" />
@@ -207,7 +217,7 @@ export default function Home() {
         </div>
         <div style={{ padding: "1rem 2.5rem", borderTop: "var(--border)", display: "flex", justifyContent: "flex-end" }}>
           <Link href="/projects" className="contact-btn ie" style={{ textDecoration: "none" }}>
-            <span>View All {allProjects.length} Projects →</span>
+            <span>Explore All {allProjects.length} Projects Gallery →</span>
           </Link>
         </div>
       </section>
@@ -235,6 +245,18 @@ export default function Home() {
                   <li key={hIdx}>{h}</li>
                 ))}
               </ul>
+            )}
+            {it.connectedProjects && it.connectedProjects.length > 0 && (
+              <div className="exp-connected-wrap">
+                <div className="exp-connected-label">Associated Projects &amp; Work:</div>
+                <div className="exp-project-pills">
+                  {it.connectedProjects.map(cp => (
+                    <Link href={`/projects/${cp.slug}`} key={cp.slug} className="exp-project-pill ie">
+                      <span>{cp.name} ↗</span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
             )}
           </div>
         ))}

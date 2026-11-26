@@ -1,14 +1,14 @@
 export const personalInfo = {
   name: "Hari Krishnan C",
-  title: "XR ENGINEER | GAME DEVELOPER | IMMERSIVE EXPERIENCE BUILDER",
-  tagline: "I build immersive AR/VR experiences and interactive games using Unity, C#, real-time 3D systems and intelligent technologies.",
-  headline: "Building Immersive Worlds and Interactive Experiences.",
+  title: "XR DEVELOPER | GAME DEVELOPER | IMMERSIVE TECHNOLOGY ENGINEER",
+  tagline: "XR and Game Developer building immersive AR/VR experiences, interactive gameplay, spatial applications and real-time simulations using Unity, WebXR and intelligent technologies.",
+  headline: "Engineering Immersive Worlds, Interactive Games and Spatial Experiences.",
   roles: [
-    "XR Engineer",
+    "XR Developer",
     "Game Developer",
-    "AR/VR Developer",
+    "Immersive Technology Engineer",
     "Gameplay Programmer",
-    "Immersive Experience Builder",
+    "Spatial Computing Developer",
   ],
   email: "harikrishnanofficialdev@gmail.com",
   phone: "+91 9361249474",
@@ -19,8 +19,8 @@ export const personalInfo = {
   portfolio: "https://hk-s-portfolio.vercel.app",
   youtube: "https://youtube.com/@Mind.Space.Evidence.",
   youtubeName: "Mind.Space.Evidence",
-  summary: "Computer Science Engineering student and developer focused on XR, AR/VR development, Unity game development, immersive experiences and interactive systems.",
-  about: "I am a Computer Science Engineering student and developer focused on XR, AR/VR development, Unity game development, immersive experiences and interactive systems. I build immersive AR/VR experiences and interactive games using Unity, C#, real-time 3D systems and intelligent technologies. My background spans Oculus Quest VR development using the Meta XR SDK and XR Interaction Toolkit, dual-mode AR architectures with AR Foundation, real-time physics and fluid simulations, 3D environment modeling in Blender, reinforcement learning with Unity ML-Agents, and computer vision with MediaPipe and OpenCV.",
+  summary: "Computer Science Engineering developer focused on XR, Game Development, Unity, immersive technologies, interactive systems and real-time 3D experiences.",
+  about: "I am a Computer Science Engineering developer focused on XR, Game Development, Unity, immersive technologies, interactive systems and real-time 3D experiences. My practical background spans Unity-based 2D and 3D game development, XR applications, WebXR browser-based immersion with A-Frame, dual-mode AR architectures fusing marker-based tracking with AR Foundation spatial mapping, VR simulations on Meta Quest hardware using Meta XR SDK and XR Interaction Toolkit, and industrial disaster management XR simulations. I have also engineered indoor navigation systems using spatial anchoring, created real-time digital twins for home telemetry and energy systems, trained reinforcement learning agents via Unity ML-Agents, integrated computer vision models (MediaPipe, OpenCV, YOLO), and optimized game runtime through procedural generation, object culling, and procedural audio.",
 };
 
 export const education = [
@@ -30,10 +30,15 @@ export const education = [
 ];
 
 export const roles = [
-  { role: "Junior Developer", company: "4Friends Studio — Sairam Incubation", desc: "Game dev & VR at Sri Sairam Engineering College Incubator." },
-  { role: "Student Lead", company: "RIT XR R&D Center", desc: "Leading student initiatives in spatial computing, AR/VR and 3D modeling." },
-  { role: "Chief Software Architect", company: "Folonite", desc: "Architecture for neurotechnology and interactive applications." },
+  { role: "Junior Developer", company: "4Friends", desc: "Unity game development, commercial mobile games, procedural systems & industrial XR." },
+  { role: "Student Lead", company: "RIT XR R&D Center", desc: "Spatial computing, WebXR campus tour, indoor navigation & 3D environments." },
+  { role: "Chief Software Architect", company: "Folonite", desc: "Architecture for neurotechnology and interactive real-time systems." },
 ];
+
+export interface AssociatedProjectLink {
+  name: string;
+  slug: string;
+}
 
 export interface Internship {
   title: string;
@@ -45,22 +50,51 @@ export interface Internship {
   link?: string;
   description?: string;
   highlights?: string[];
+  connectedProjects?: AssociatedProjectLink[];
 }
 
 export const internships: Internship[] = [
   {
-    title: "VR and Game Development Intern",
+    title: "Junior Developer",
+    org: "4Friends",
+    location: "Studio / Hybrid",
+    from: "Jun 2025",
+    to: "Jul 2026",
+    mode: "Professional",
+    description: "Developed commercial and internal games and interactive 3D applications, spanning gameplay mechanics, procedural generation, rendering optimization, and industrial XR simulations.",
+    highlights: [
+      "Engineered core gameplay mechanics, physics interactions, and player controllers in Unity and C#.",
+      "Developed procedural map generation systems and procedural audio generation algorithms for dynamic replayability.",
+      "Implemented aggressive object culling and graphics optimizations sustaining high framerates across mobile and PC platforms.",
+      "Contributed to commercial game development including 'Doodle Drive' released on Google Play Store by FourFriends Interactive.",
+      "Modeled 3D game assets in Blender and built interactive training scenarios for Industrial Disaster Management XR.",
+    ],
+    connectedProjects: [
+      { name: "Auto Rickshaw Game", slug: "auto-rickshaw-game" },
+      { name: "Doodle Drive (Play Store)", slug: "doodle-drive" },
+      { name: "Car Washing Simulator", slug: "car-washing-simulator" },
+      { name: "Steam Farming Game", slug: "steam-farming-game" },
+      { name: "Shooting Shougun", slug: "shooting-shougun" },
+      { name: "Industrial Disaster Management XR", slug: "industrial-disaster-management-xr" },
+    ],
+  },
+  {
+    title: "XR Development Intern",
     org: "Sairam Incubator Innovation Center",
     location: "Chennai",
     from: "Jun 2025",
     to: "Jul 2025",
     mode: "Offline",
     link: "/experience/Sairam/IMG_20241025_0001.pdf",
-    description: "Developed Oculus Quest applications using Unity, C#, Meta XR SDK, and XR Interaction Toolkit with an emphasis on immersive UX.",
+    description: "Developed Oculus Quest applications using Unity, C#, Meta XR SDK, and XR Interaction Toolkit with an emphasis on immersive UX and runtime efficiency.",
     highlights: [
-      "Engineered Oculus Quest applications using Unity, C#, Meta XR SDK and XR Interaction Toolkit with emphasis on immersive UX.",
+      "Engineered Oculus Quest applications using Unity, C#, Meta XR SDK, and XR Interaction Toolkit.",
       "Developed realistic fluid simulations for a VR Color Sorting application using Shader Graph and real-time physics.",
-      "Optimized runtime performance sustaining a stable 72 FPS in VR, delivering smoother motion and seamless user immersion.",
+      "Optimized runtime performance sustaining a stable 72 FPS in VR, delivering smooth motion and preventing simulation sickness.",
+    ],
+    connectedProjects: [
+      { name: "Calm Court VR", slug: "calm-court-vr" },
+      { name: "VR Cycling Experience", slug: "vr-cycling-experience" },
     ],
   },
   {
@@ -71,21 +105,35 @@ export const internships: Internship[] = [
     to: "Jul 2024",
     mode: "Offline",
     link: "/experience/Magnion/Hari Krishnan.pdf",
-    description: "Developed a 2D top-down cave runner in Unity with custom animations and cutscenes.",
+    description: "Developed a 2D top-down cave runner in Unity with custom animations, procedural cave structures, and cinematic storytelling.",
     highlights: [
-      "Developed a 2D top-down cave runner in Unity with 2D animations and cutscenes.",
-      "Created Aseprite sprites and built the cave system.",
-      "Collaborated on game design and story writing.",
+      "Developed 2D top-down cave runner gameplay mechanics, collision handling, and dynamic camera triggers in Unity.",
+      "Designed and animated character sprites using Aseprite and orchestrated in-engine cutscenes.",
+      "Collaborated on game design and atmospheric story writing inspired by subterranean rescue motifs.",
+    ],
+    connectedProjects: [
+      { name: "2D Cave Runner", slug: "cave-runner" },
     ],
   },
   {
-    title: "Student Intern — R&D Center",
+    title: "Student Lead / Intern — R&D Center",
     org: "RIT XR R&D Center",
     location: "RIT Campus",
     from: "Jun 2025",
     to: "Present",
     mode: "Offline",
-    description: "Spatial computing research, interactive 3D simulations, and student workshops.",
+    description: "Spatial computing research, campus-scale WebXR experiences, indoor spatial anchor navigation, and student developer workshops.",
+    highlights: [
+      "Architected the RIT WebXR interactive campus tour providing browser-based 3D spatial exploration.",
+      "Engineered indoor navigation systems using spatial anchors and real-time pathfinding in Unity.",
+      "Conducted hands-on technical workshops on SketchUp Pro, AR development, and spatial computing.",
+    ],
+    connectedProjects: [
+      { name: "RIT WebXR Campus Tour", slug: "rit-webxr-tour" },
+      { name: "Indoor Navigation — Spatial Anchoring", slug: "indoor-navigation-spatial-anchors" },
+      { name: "Unity Indoor Navigation System", slug: "unity-indoor-navigation" },
+      { name: "AR VR Lab Design", slug: "ar-vr-lab" },
+    ],
   },
   {
     title: "Automation Developer",
@@ -123,37 +171,51 @@ export interface SkillCategory {
 
 export const skillCategories: SkillCategory[] = [
   {
-    title: "XR & Immersive Technologies",
-    skills: ["AR", "VR", "XR", "Meta XR SDK", "XR Interaction Toolkit", "AR Foundation", "ARCore", "Vuforia", "WebXR"],
+    title: "XR & Immersive Development",
+    skills: ["XR", "AR", "VR", "WebXR", "Meta XR SDK", "XR Interaction Toolkit", "AR Foundation", "ARCore", "Vuforia", "Spatial Anchoring", "Spatial Computing", "A-Frame"],
   },
   {
     title: "Game Development",
-    skills: ["Unity", "C#", "Gameplay Programming", "Game Mechanics", "Physics Systems", "Collision Systems", "Animation", "Game Optimization", "Real-time Simulation"],
+    skills: ["Unity", "C#", "Gameplay Programming", "Game Mechanics", "Game Physics", "Collision Systems", "Animation", "2D Game Development", "3D Game Development", "Game Optimization", "Procedural Systems", "Real-Time Simulation", "Mobile Game Optimization"],
   },
   {
-    title: "AI & Computer Vision",
-    skills: ["Reinforcement Learning", "Unity ML-Agents", "Computer Vision", "OpenCV", "MediaPipe", "AI-Driven Navigation", "Autonomous Agents", "Behavioral Systems"],
+    title: "Game Systems & Optimization",
+    skills: ["Procedural Map Generation", "Procedural Audio", "Object Culling", "AI Navigation", "Autonomous Agents", "Real-Time Physics", "Interactive Systems", "Gameplay Systems"],
   },
   {
     title: "3D Development",
-    skills: ["Blender", "SketchUp Pro", "3D Environment Design", "Real-Time Rendering"],
+    skills: ["Blender", "3D Environment Design", "Real-Time Rendering", "Animation", "Rigging", "3D Asset Creation", "SketchUp Pro"],
+  },
+  {
+    title: "AI & Computer Vision",
+    skills: ["Unity ML-Agents", "Reinforcement Learning", "OpenCV", "MediaPipe", "Computer Vision", "AI-Driven Navigation", "Behavioral Systems", "YOLO", "ONNX"],
+  },
+  {
+    title: "Digital Twin & Intelligent Systems",
+    skills: ["Digital Twin", "Real-Time Data", "Simulation", "Data Visualization", "AI", "Optimization", "Intelligent Systems", "Energy Systems"],
   },
   {
     title: "Programming Languages",
-    skills: ["C#", "C++", "Python", "Lua", "Java"],
+    skills: ["C#", "C++", "Python", "Java", "Lua", "JavaScript", "SQL"],
   },
   {
     title: "Development Tools",
-    skills: ["Aseprite", "Figma", "GIMP", "GitHub", "Visual Studio", "Meta Quest 3", "SQLite"],
+    skills: ["Unity", "Blender", "Aseprite", "Figma", "GIMP", "GitHub", "Visual Studio", "Meta Quest 3", "SQLite"],
+  },
+  {
+    title: "Web & Software Engineering",
+    skills: ["React", "Node.js", "FastAPI", "REST APIs", "MERN", "Serverless", "MongoDB", "Redis", "Web Automation", "Playwright", "API Integration"],
   },
 ];
 
 export const coreSkills = [
-  "Unity", "C#", "Meta XR SDK", "XR Interaction Toolkit", "AR Foundation", "ARCore", "Vuforia", "WebXR",
-  "Gameplay Programming", "Physics Systems", "Collision Systems", "Animation", "Game Optimization",
-  "Blender", "SketchUp Pro", "3D Environments", "Real-Time Rendering",
-  "Reinforcement Learning", "Unity ML-Agents", "Computer Vision", "OpenCV", "MediaPipe",
-  "C++", "Python", "Lua", "Java", "Aseprite", "Figma", "Meta Quest 3", "GitHub",
+  "Unity", "C#", "Meta XR SDK", "XR Interaction Toolkit", "AR Foundation", "ARCore", "Vuforia", "WebXR", "A-Frame",
+  "Gameplay Programming", "Game Mechanics", "Physics Systems", "Collision Systems", "Animation", "Mobile Game Optimization",
+  "Procedural Map Generation", "Procedural Audio", "Object Culling", "Spatial Anchoring", "Spatial Computing",
+  "Blender", "3D Environment Design", "Real-Time Rendering",
+  "Digital Twin", "Real-Time Data", "Simulation", "Data Visualization",
+  "Reinforcement Learning", "Unity ML-Agents", "Computer Vision", "OpenCV", "MediaPipe", "YOLO",
+  "C++", "Python", "FastAPI", "React", "Meta Quest 3", "GitHub",
 ];
 
 export interface Project {
@@ -164,9 +226,13 @@ export interface Project {
   category: string;
   repo?: string;
   itch?: string;
+  playStore?: string;
+  steam?: string;
+  demo?: string;
   slug: string;
   images?: string[];
   highlights?: string[];
+  associatedOrg?: string;
 }
 
 export const flagshipProjects: Project[] = [
@@ -193,6 +259,7 @@ export const flagshipProjects: Project[] = [
     category: "XR / VR",
     repo: "https://github.com/hkhearts/Vr-BasketBAll-Proj",
     slug: "calm-court-vr",
+    associatedOrg: "Sairam Incubator",
     highlights: [
       "Developed an immersive basketball experience using Unity and XR Interaction Toolkit.",
       "Implemented stress-score calculations using pre-session and post-session questionnaires.",
@@ -206,7 +273,7 @@ export const flagshipProjects: Project[] = [
     description: "An AI-assisted augmented reality beauty experience featuring real-time facial tracking, virtual makeup interaction, inventory integration and skin-analysis reporting.",
     tech: "WebAR, MediaPipe 478-Point, OpenCV, Django, SQLite",
     year: "Jun 2026",
-    category: "AR / Computer Vision",
+    category: "AR",
     repo: "https://github.com/hkhearts/ARmakeUp-NaturalsHackathon",
     slug: "shade-iq",
     images: [
@@ -226,17 +293,34 @@ export const flagshipProjects: Project[] = [
     ],
   },
   {
-    name: "Shooting Shougun",
-    description: "A top-down wave shooter game featuring multiple levels, enemy waves, weapon systems and mobile performance optimization.",
-    tech: "Unity 3D, C#, Vulkan Graphics, Mobile Culling, Real-time Combat",
-    year: "Jan 2026",
+    name: "Doodle Drive",
+    description: "A fast-paced 2D commercial mobile driving game released on the Google Play Store by FourFriends Interactive, featuring responsive touch controls, physics-based obstacle navigation, and engaging gameplay.",
+    tech: "Unity 2D, C#, Mobile Optimization, 2D Physics, Play Store Deployment",
+    year: "2025–2026",
     category: "Game Development",
-    slug: "shooting-shougun",
+    playStore: "https://play.google.com/store/apps/details?id=com.FourFriendsInteractive.DoodleDrive&pcampaignid=web_share",
+    slug: "doodle-drive",
+    associatedOrg: "4Friends",
     highlights: [
-      "Developed a fast-paced top-down shooter with multiple progressive levels.",
-      "Designed dynamic enemy-wave systems with adaptive spawn states.",
-      "Modeled weapon systems (shotgun, pistol, AK-47) with manual and automatic firing modes.",
-      "Optimized game performance for mobile hardware using object culling and Vulkan graphics.",
+      "Contributed to core 2D gameplay programming and responsive touch-based steering mechanics.",
+      "Engineered dynamic obstacle generation and progressive difficulty scaling.",
+      "Optimized 2D physics collision passes and memory overhead for broad Android device support.",
+      "Commercial release published on Google Play Store under FourFriends Interactive.",
+    ],
+  },
+  {
+    name: "Industrial Disaster Management XR",
+    description: "An industrial XR immersive simulation application designed for disaster management, hazard preparedness, and procedural emergency response training.",
+    tech: "Unity 3D, Meta XR SDK, XR Interaction Toolkit, Real-Time 3D, Hazard Simulation",
+    year: "2026",
+    category: "Simulation",
+    slug: "industrial-disaster-management-xr",
+    associatedOrg: "4Friends",
+    highlights: [
+      "Engineered an interactive 3D industrial facility environment with realistic hazard zones and safety protocols.",
+      "Developed spatial interaction systems allowing trainees to inspect equipment and operate emergency controls in VR.",
+      "Implemented procedural hazard event timelines for disaster management simulations.",
+      "Structured real-time training evaluation with instant spatial feedback for industrial safety workflows.",
     ],
   },
   {
@@ -269,10 +353,221 @@ export const flagshipProjects: Project[] = [
       "Optimized real-time spatial interaction, visual tracking stability, and interactive learning.",
     ],
   },
+  {
+    name: "WebXR Boxing Experience",
+    description: "An interactive browser-based virtual reality boxing game developed with WebXR and A-Frame, featuring responsive glove tracking, dynamic opponent state machines, and spatial sound.",
+    tech: "WebXR, A-Frame, JavaScript, 3D Spatial Audio, VR Controllers",
+    year: "2026",
+    category: "WebXR",
+    slug: "webxr-boxing-experience",
+    highlights: [
+      "Architected a WebXR VR experience running natively in WebXR-supported browsers without client installation.",
+      "Implemented A-Frame punch hitboxes, spatial glove tracking, and dynamic defensive reaction timers.",
+      "Developed an interactive 3D boxing ring environment with spatialized 3D audio feedback.",
+      "Engineered companion AR visualization framework for browser-based interactive 3D viewing.",
+    ],
+  },
 ];
 
 export const allProjects: Project[] = [
   ...flagshipProjects,
+  {
+    name: "Auto Rickshaw Game",
+    description: "An interactive 3D simulation game featuring procedural road and map generation, procedural dynamic audio synthesis, and aggressive object culling optimization.",
+    tech: "Unity 3D, C#, Procedural Map Generation, Procedural Audio, Object Culling",
+    year: "2025–2026",
+    category: "Game Development",
+    slug: "auto-rickshaw-game",
+    associatedOrg: "4Friends",
+    highlights: [
+      "Architected procedural map generation algorithms dynamically stitching urban roadways and obstacles.",
+      "Engineered procedural audio generation synthesizing motor RPM and environment soundscapes.",
+      "Implemented distance-based object culling and geometry batching to ensure high framerates.",
+      "Developed responsive auto rickshaw vehicle physics with tuned center of mass and suspension.",
+    ],
+  },
+  {
+    name: "Shooting Shougun",
+    description: "A fast-paced top-down wave shooter game featuring multiple progressive levels, enemy waves, weapon systems, and mobile graphics optimization.",
+    tech: "Unity 3D, C#, Vulkan Graphics, Mobile Culling, Real-time Combat",
+    year: "Jan 2026",
+    category: "Game Development",
+    slug: "shooting-shougun",
+    associatedOrg: "4Friends",
+    highlights: [
+      "Developed a fast-paced top-down shooter with multiple progressive levels and enemy spawn waves.",
+      "Designed modular weapon systems (shotgun, pistol, AK-47) with manual and automatic firing modes.",
+      "Optimized performance using Vulkan graphics APIs and frustum/distance object culling.",
+      "Constructed modular state-machine AI for swarming and ranged enemy behaviors.",
+    ],
+  },
+  {
+    name: "VR Cycling Experience",
+    description: "An immersive virtual reality cycling simulation providing authentic first-person locomotion, panoramic terrain rendering, and interactive speed feedback.",
+    tech: "Unity, Meta Quest, VR Locomotion, Real-Time 3D, Simulation Physics",
+    year: "2026",
+    category: "XR / VR",
+    slug: "vr-cycling-experience",
+    associatedOrg: "Sairam Incubator",
+    highlights: [
+      "Developed VR cycling mechanics simulating momentum, handlebar steering, and incline deceleration.",
+      "Constructed scenic 3D trail environments optimized for standalone Meta Quest hardware.",
+      "Integrated comfort-mode field-of-view vignetting to minimize simulation discomfort.",
+    ],
+  },
+  {
+    name: "Indoor Navigation — Spatial Anchoring",
+    description: "An augmented reality spatial computing navigation system leveraging persistent spatial anchors and real-time pathfinding to guide users across indoor facilities.",
+    tech: "Unity, AR Foundation, Spatial Anchoring, ARCore, Pathfinding Algorithms",
+    year: "2025–2026",
+    category: "XR / VR",
+    slug: "indoor-navigation-spatial-anchors",
+    associatedOrg: "RIT XR R&D Center",
+    highlights: [
+      "Engineered spatial anchor persistence allowing virtual directional arrows to stay fixed across sessions.",
+      "Developed 3D pathfinding generating shortest-path chevron navigation paths through corridors.",
+      "Designed spatial UI overlays showing room destinations, distance meters, and landmark tags.",
+    ],
+  },
+  {
+    name: "RIT WebXR Campus Tour",
+    description: "A comprehensive, browser-based WebXR campus tour for Ramco Institute of Technology enabling prospective students and visitors to interactively explore academic blocks in 3D.",
+    tech: "WebXR, Three.js, A-Frame, 3D Campus Modeling, Spatial Navigation",
+    year: "2025–2026",
+    category: "WebXR",
+    slug: "rit-webxr-tour",
+    associatedOrg: "RIT XR R&D Center",
+    highlights: [
+      "Developed an interactive 3D virtual campus model accessible directly in modern web browsers.",
+      "Constructed spatial hotspots and information overlays for academic departments, labs, and facilities.",
+      "Optimized 3D geometry and WebGL textures for fast loading and low bandwidth consumption.",
+    ],
+  },
+  {
+    name: "Unity Indoor Navigation System",
+    description: "A real-time 3D indoor navigation application engineered in Unity, utilizing architectural spatial models and dynamic A* pathfinding for multi-floor wayfinding.",
+    tech: "Unity, C#, A* Pathfinding, 3D Environment Design, Spatial Navigation",
+    year: "2025",
+    category: "Game Development",
+    slug: "unity-indoor-navigation",
+    associatedOrg: "RIT XR R&D Center",
+    highlights: [
+      "Engineered multi-floor indoor navigation with dynamic floor transitions and waypoint graphs.",
+      "Implemented A* algorithm customized for indoor architectural obstacles and stairwells.",
+      "Constructed real-time top-down and first-person camera views for intuitive spatial orientation.",
+    ],
+  },
+  {
+    name: "Real-Time Home Digital Twin",
+    description: "A real-time 3D digital twin of a residential environment fed by real-time sensor and environmental telemetry, delivering spatial data visualization and interactive room monitoring.",
+    tech: "Unity, Real-Time Data Integration, Digital Twin, 3D Modeling, Data Visualization",
+    year: "2025–2026",
+    category: "Digital Twin",
+    slug: "real-time-home-digital-twin",
+    highlights: [
+      "Modeled an authentic 3D spatial replica of the home environment in Blender and Unity.",
+      "Connected real-time live data feeds to trigger dynamic lighting, temperature, and status updates.",
+      "Created an interactive 3D inspector allowing users to click rooms and inspect telemetry parameters.",
+    ],
+  },
+  {
+    name: "Energy Race — Digital Twin",
+    description: "A digital twin and real-time intelligent simulation platform modeling energy consumption, dynamic resource distribution, and load optimization across active systems.",
+    tech: "Digital Twin, Energy Systems, Real-Time Simulation, Data Visualization, Intelligent Optimization",
+    year: "2025–2026",
+    category: "Digital Twin",
+    slug: "energy-race-digital-twin",
+    highlights: [
+      "Architected a digital twin pipeline visualizing live power draw and energy race dynamics.",
+      "Simulated real-time load balancing and automated optimization algorithms.",
+      "Integrated 3D visual meters and interactive spatial graphs displaying consumption telemetry.",
+    ],
+  },
+  {
+    name: "Car Washing Simulator",
+    description: "A physics-based simulation game developed in Unity featuring interactive dirt removal, pressurized water physics, and rewarding detailing mechanics.",
+    tech: "Unity, C#, Particle Systems, Surface Shaders, Simulation Mechanics",
+    year: "2025–2026",
+    category: "Simulation",
+    slug: "car-washing-simulator",
+    associatedOrg: "4Friends",
+    highlights: [
+      "Implemented procedural dirt masks and dynamic surface cleaning shaders using vertex paints.",
+      "Engineered particle-based water spray mechanics with distance-dependent washing force.",
+      "Constructed progression cycles and vehicle inspection checklists.",
+    ],
+  },
+  {
+    name: "Steam Farming Game",
+    description: "A 3D farming game developed for Steam featuring crop growth cycles, terrain management, and handcrafted 3D agricultural props and character models.",
+    tech: "Unity 3D, C#, Blender 3D, Steam Pipeline, Agriculture Simulation",
+    year: "2025–2026",
+    category: "Game Development",
+    slug: "steam-farming-game",
+    associatedOrg: "4Friends",
+    highlights: [
+      "Developed procedural crop lifecycle state machines from seedling to harvest.",
+      "Modeled 3D agricultural tools, buildings, and environmental props in Blender.",
+      "Built inventory management, soil grid tiling, and atmospheric time-of-day lighting cycles.",
+    ],
+  },
+  {
+    name: "2D Cave Runner",
+    description: "A 2D top-down atmospheric cave runner platformer developed in Unity with custom Aseprite sprite art, environmental cutscenes, and narrative rescue mechanics.",
+    tech: "Unity 2D, C#, Aseprite, 2D Animation, Cutscenes",
+    year: "2024",
+    category: "Game Development",
+    slug: "cave-runner",
+    associatedOrg: "Magnion Technology",
+    highlights: [
+      "Engineered top-down 2D player mobility and collision systems for narrow cavern navigation.",
+      "Designed pixel art sprites, animation loops, and atmospheric cutscenes using Aseprite.",
+      "Contributed to subterranean rescue game design and level pacing.",
+    ],
+  },
+  {
+    name: "Modular Batteries",
+    description: "A local-first, multi-agent desktop workspace featuring planner, researcher, coder, and summarizer roles with plug-and-play model routing.",
+    tech: "Ollama, OpenCode, Mojo/MAX, C#, Avalonia, FastAPI",
+    year: "2025–2026",
+    category: "AI / Intelligent Systems",
+    repo: "https://github.com/hkhearts/Modular_Batteries",
+    demo: "https://youtu.be/beIcGMjIaBo",
+    slug: "modular-batteries",
+    highlights: [
+      "Architected local-first multi-agent orchestration for zero-cloud latency execution.",
+      "Engineered plug-and-play routing between Ollama, local models, and specialized backends.",
+      "Built desktop GUI with C# and Avalonia backed by asynchronous FastAPI microservices.",
+    ],
+  },
+  {
+    name: "CrowdLens",
+    description: "A real-time computer vision crowd intelligence system utilizing YOLO11/YOLOv8, DBSCAN clustering, and CSRNet to calculate Stampede Risk Index with privacy-aware face blurring.",
+    tech: "YOLO11, YOLOv8, OpenCV, DBSCAN, CSRNet, Optical Flow, Python",
+    year: "2025",
+    category: "AI / Intelligent Systems",
+    slug: "crowdlens",
+    highlights: [
+      "Implemented CSRNet density estimation and YOLO object detection for crowd monitoring.",
+      "Calculated Stampede Risk Index using Optical Flow velocity divergence and DBSCAN spatial clusters.",
+      "Engineered automated privacy-preserving face blurring on live edge video streams.",
+    ],
+  },
+  {
+    name: "TyreVision",
+    description: "A fleet tyre intelligence platform utilizing deep learning vision models to diagnose tyre wear, damage, health scores, and predictive maintenance recommendations.",
+    tech: "EfficientNet-B3, ResNet-18, ONNX, FastAPI, React",
+    year: "2025",
+    category: "AI / Intelligent Systems",
+    repo: "https://github.com/hkhearts/TyreVision",
+    demo: "https://tyre-vision.vercel.app",
+    slug: "tyrevision",
+    highlights: [
+      "Trained EfficientNet-B3 and ResNet-18 classifiers for tread wear and sidewall damage detection.",
+      "Deployed inference models via ONNX Runtime and FastAPI for low-latency scoring.",
+      "Built responsive analytical dashboard providing maintenance triage and actionable fleet metrics.",
+    ],
+  },
   {
     name: "Cisco Packet 3D VR Models",
     description: "3D VR-ready models of Cisco networking hardware (routers, laptops, switches) for interactive educational simulations.",
@@ -323,18 +618,6 @@ export const allProjects: Project[] = [
     ],
   },
   {
-    name: "Indoor Navigation System",
-    description: "AR-based indoor navigation using spatial anchors and real-time pathfinding for large campus complexes.",
-    tech: "Unity, ARCore, Immersal SDK, C#",
-    year: "2025",
-    category: "AR",
-    slug: "indoor-navigation",
-    highlights: [
-      "Engineered spatial anchor-based positioning for GPS-denied indoor environments.",
-      "Implemented real-time A* pathfinding with directional 3D AR chevron overlays.",
-    ],
-  },
-  {
     name: "Carpet Man",
     description: "3D superhero action game featuring custom physics, character mobility, and enemy AI behaviors.",
     tech: "Unity, C#, RigidBody Physics, State Machines",
@@ -371,15 +654,15 @@ export const allProjects: Project[] = [
     ],
   },
   {
-    name: "YAP Compiler",
-    description: "Custom programming language compiler featuring lexical tokenization, recursive descent parsing, and abstract syntax tree generation.",
-    tech: "C#, .NET, Compiler Design",
-    year: "2025",
-    category: "Dev Tools",
-    slug: "yap-compiler",
+    name: "AR VR Lab Design",
+    description: "Detailed 3D architectural model of an augmented and virtual reality laboratory facility for educational and R&D installations.",
+    tech: "SketchUp Pro, 3D Modeling",
+    year: "2024",
+    category: "3D Development",
+    slug: "ar-vr-lab",
     highlights: [
-      "Engineered lexer and parser producing detailed syntax trees and error diagnostics.",
-      "Implemented semantic evaluation and intermediate code generation.",
+      "Designed spatial room layout incorporating Quest 3 play boundaries and sensor tracking zones.",
+      "Created ergonomic hardware stations and visualization presentation zones.",
     ],
   },
   {
@@ -387,7 +670,7 @@ export const allProjects: Project[] = [
     description: "Computer vision deep learning model detecting and reading numeric readings from industrial seven-segment displays in real time.",
     tech: "YOLO, OpenCV, Python",
     year: "2025",
-    category: "AI / Computer Vision",
+    category: "AI / Intelligent Systems",
     slug: "seven-segment-ai",
     highlights: [
       "Trained YOLO model on edge cases with varied lighting and glare on industrial meters.",
@@ -399,7 +682,7 @@ export const allProjects: Project[] = [
     description: "Computer vision surveillance analytics system utilizing OpenCV for real-time motion detection and boundary monitoring.",
     tech: "OpenCV, Python",
     year: "2024",
-    category: "AI / Computer Vision",
+    category: "AI / Intelligent Systems",
     slug: "cctv-ai",
     highlights: [
       "Implemented background subtraction and contour tracking for real-time video feeds.",
@@ -407,15 +690,15 @@ export const allProjects: Project[] = [
     ],
   },
   {
-    name: "AR VR Lab Design",
-    description: "Detailed 3D architectural model of an augmented and virtual reality laboratory facility for educational and R&D installations.",
-    tech: "SketchUp Pro, 3D Modeling",
-    year: "2024",
-    category: "3D Development",
-    slug: "ar-vr-lab",
+    name: "YAP Compiler",
+    description: "Custom programming language compiler featuring lexical tokenization, recursive descent parsing, and abstract syntax tree generation.",
+    tech: "C#, .NET, Compiler Design",
+    year: "2025",
+    category: "Dev Tools",
+    slug: "yap-compiler",
     highlights: [
-      "Designed spatial room layout incorporating Quest 3 play boundaries and sensor tracking zones.",
-      "Created ergonomic hardware stations and visualization presentation zones.",
+      "Engineered lexer and parser producing detailed syntax trees and error diagnostics.",
+      "Implemented semantic evaluation and intermediate code generation.",
     ],
   },
 ];
@@ -667,7 +950,8 @@ export const hackathons = hackathonDetails.map((h) => ({
 
 export const stats = [
   { label: "Target Roles", value: "XR & GAME" },
-  { label: "Core Projects", value: "6+" },
+  { label: "Total Projects", value: "30+" },
+  { label: "Studio & Internships", value: "1 Year+" },
   { label: "VR Frame Target", value: "72 FPS" },
   { label: "Hackathons", value: "18" },
   { label: "Certifications", value: "12+" },
@@ -684,9 +968,11 @@ export const projectCategories = [
   "All",
   "XR / VR",
   "AR",
+  "WebXR",
   "Game Development",
   "Simulation",
-  "AI / Computer Vision",
+  "Digital Twin",
+  "AI / Intelligent Systems",
   "3D Development",
   "Dev Tools",
 ];

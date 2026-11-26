@@ -74,7 +74,13 @@ export default function ProjectsPage() {
               style={{ minHeight: "260px", aspectRatio: "auto", padding: "2.25rem 2rem", justifyContent: "space-between" }}>
               <div className="flagship-cell-inner">
                 <div className="flagship-num">
-                  {p.year} — {p.category} {p.associatedOrg ? `· [${p.associatedOrg}]` : ""}
+                  {p.year} — {p.category} {p.associatedOrg ? (
+                    p.associatedOrgUrl ? (
+                      <> · [<a href={p.associatedOrgUrl} target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "underline" }} onClick={(e) => e.stopPropagation()}>{p.associatedOrg} ↗</a>]</>
+                    ) : (
+                      `· [${p.associatedOrg}]`
+                    )
+                  ) : ""}
                 </div>
                 <Link href={`/projects/${p.slug}`} style={{ textDecoration: "none", color: "inherit" }}>
                   <div className="flagship-name" style={{ fontSize: "1.75rem" }}>{p.name}</div>
@@ -108,6 +114,11 @@ export default function ProjectsPage() {
                 {p.demo && (
                   <a href={p.demo} target="_blank" rel="noopener noreferrer" className="flagship-link-btn ie">
                     <span>Live Demo ↗</span>
+                  </a>
+                )}
+                {p.associatedOrgUrl && p.associatedOrgUrl !== p.demo && (
+                  <a href={p.associatedOrgUrl} target="_blank" rel="noopener noreferrer" className="flagship-link-btn ie">
+                    <span>{p.associatedOrg || "R&D Center"} ↗</span>
                   </a>
                 )}
               </div>

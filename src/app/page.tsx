@@ -117,6 +117,7 @@ export default function Home() {
             <a href="#work" className="hero-action-btn primary ie">View Flagship Work ↓</a>
             <a href={personalInfo.itch} target="_blank" rel="noopener noreferrer" className="hero-action-btn ie">Itch.io Games ↗</a>
             <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" className="hero-action-btn ie">GitHub Repos ↗</a>
+            <a href={personalInfo.youtube} target="_blank" rel="noopener noreferrer" className="hero-action-btn ie">YouTube Channel ↗</a>
           </div>
         </div>
         <div className="about-sidebar">
@@ -132,6 +133,14 @@ export default function Home() {
             <div className="about-spec-item">
               <div className="about-spec-label">Professional Experience</div>
               <div className="about-spec-val">1 Year Junior Developer at 4Friends · Sairam Incubator · Magnion</div>
+            </div>
+            <div className="about-spec-item">
+              <div className="about-spec-label">R&amp;D Center &amp; Innovation</div>
+              <div className="about-spec-val">
+                <a href="https://hkhearts.github.io/RIT-XR-R-D-Center/" target="_blank" rel="noopener noreferrer" style={{ color: "var(--red)", textDecoration: "underline", fontWeight: 800 }}>
+                  RIT XR R&amp;D Center ↗
+                </a>
+              </div>
             </div>
             <div className="about-spec-item">
               <div className="about-spec-label">Target Hardware &amp; Runtimes</div>

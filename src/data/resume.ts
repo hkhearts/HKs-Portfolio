@@ -17,8 +17,8 @@ export const personalInfo = {
   github: "https://github.com/hkhearts",
   itch: "https://hkhearts.itch.io",
   portfolio: "https://hk-s-portfolio.vercel.app",
-  youtube: "https://youtube.com/@Mind.Space.Evidence.",
-  youtubeName: "Mind.Space.Evidence",
+  youtube: "https://www.youtube.com/@mind_space_evidence",
+  youtubeName: "@mind_space_evidence",
   summary: "Computer Science Engineering developer focused on XR, Game Development, Unity, immersive technologies, interactive systems and real-time 3D experiences.",
   about: "I am a Computer Science Engineering developer focused on XR, Game Development, Unity, immersive technologies, interactive systems and real-time 3D experiences. My practical background spans Unity-based 2D and 3D game development, XR applications, WebXR browser-based immersion with A-Frame, dual-mode AR architectures fusing marker-based tracking with AR Foundation spatial mapping, VR simulations on Meta Quest hardware using Meta XR SDK and XR Interaction Toolkit, and industrial disaster management XR simulations. I have also engineered indoor navigation systems using spatial anchoring, created real-time digital twins for home telemetry and energy systems, trained reinforcement learning agents via Unity ML-Agents, integrated computer vision models (MediaPipe, OpenCV, YOLO), and optimized game runtime through procedural generation, object culling, and procedural audio.",
 };
@@ -248,6 +248,7 @@ export interface Project {
   images?: string[];
   highlights?: string[];
   associatedOrg?: string;
+  associatedOrgUrl?: string;
 }
 
 export const flagshipProjects: Project[] = [
@@ -438,6 +439,7 @@ export const allProjects: Project[] = [
     category: "XR / VR",
     slug: "indoor-navigation-spatial-anchors",
     associatedOrg: "RIT XR R&D Center",
+    associatedOrgUrl: "https://hkhearts.github.io/RIT-XR-R-D-Center/",
     highlights: [
       "Engineered spatial anchor persistence allowing virtual directional arrows to stay fixed across sessions.",
       "Developed 3D pathfinding generating shortest-path chevron navigation paths through corridors.",
@@ -452,6 +454,8 @@ export const allProjects: Project[] = [
     category: "WebXR",
     slug: "rit-webxr-tour",
     associatedOrg: "RIT XR R&D Center",
+    associatedOrgUrl: "https://hkhearts.github.io/RIT-XR-R-D-Center/",
+    demo: "https://hkhearts.github.io/RIT-XR-R-D-Center/",
     highlights: [
       "Developed an interactive 3D virtual campus model accessible directly in modern web browsers.",
       "Constructed spatial hotspots and information overlays for academic departments, labs, and facilities.",
@@ -466,6 +470,7 @@ export const allProjects: Project[] = [
     category: "Game Development",
     slug: "unity-indoor-navigation",
     associatedOrg: "RIT XR R&D Center",
+    associatedOrgUrl: "https://hkhearts.github.io/RIT-XR-R-D-Center/",
     highlights: [
       "Engineered multi-floor indoor navigation with dynamic floor transitions and waypoint graphs.",
       "Implemented A* algorithm customized for indoor architectural obstacles and stairwells.",
@@ -626,7 +631,10 @@ export const allProjects: Project[] = [
     year: "2025",
     category: "XR / VR",
     repo: "https://github.com/hkhearts/rittour",
+    demo: "https://hkhearts.github.io/RIT-XR-R-D-Center/",
     slug: "rit-tour",
+    associatedOrg: "RIT XR R&D Center",
+    associatedOrgUrl: "https://hkhearts.github.io/RIT-XR-R-D-Center/",
     highlights: [
       "Built immersive interactive 360-degree tour nodes and 3D spatial points of interest.",
       "Implemented campus wayfinding and architectural hotspot overlays.",

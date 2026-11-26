@@ -5,7 +5,7 @@
 [![Itch.io](https://img.shields.io/badge/Itch.io-hkhearts-FA5C5C?style=for-the-badge&logo=itch.io)](https://hkhearts.itch.io)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Hari_Krishnan-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/hari-krishnan-973b36267/)
 [![Play Store](https://img.shields.io/badge/Google_Play-FourFriends_Interactive-01875F?style=for-the-badge&logo=google-play)](https://play.google.com/store/apps/details?id=com.FourFriendsInteractive.DoodleDrive&pcampaignid=web_share)
-[![YouTube](https://img.shields.io/badge/YouTube-Mind.Space.Evidence-FF0000?style=for-the-badge&logo=youtube)](https://youtube.com/@Mind.Space.Evidence.)
+[![YouTube](https://img.shields.io/badge/YouTube-%40mind__space__evidence-FF0000?style=for-the-badge&logo=youtube)](https://www.youtube.com/@mind_space_evidence)
 
 > **"Engineering Immersive Worlds, Interactive Games and Spatial Experiences."**  
 > XR and Game Developer building immersive AR/VR experiences, interactive gameplay, spatial applications, and real-time simulations using Unity, WebXR, and intelligent technologies.
@@ -14,7 +14,7 @@
 
 ## ⚡ Executive Summary
 
-I am a Computer Science Engineering developer specializing in **Extended Reality (XR)**, **Unity Game Development (2D & 3D)**, **Spatial Computing**, and **Real-Time Simulation Systems**. 
+I am a Computer Science Engineering developer specializing in **Extended Reality (XR)**, **Unity Game Development (2D & 3D)**, **Spatial Computing**, and **Real-Time Simulation Systems**. Active researcher and developer at the [RIT XR R&D Center](https://hkhearts.github.io/RIT-XR-R-D-Center/), engineering WebXR campus environments, indoor navigation, and spatial anchoring architectures.
 
 My background encompasses over a year of hands-on game development and simulation engineering at **4Friends**, enterprise AI infrastructure engineering at **TRUSTGRID.AI**, VR applications at **Sairam Incubator Innovation Center**, frontend framework engineering and digital twins at **Folonite**, and indie game production at **Magnion Technology**.
 
@@ -101,6 +101,12 @@ The portfolio is built on a custom **Neo-Brutalist Design System** engineered fo
 - **Category**: `WebXR / Games`
 - **Tech Stack**: WebXR, A-Frame, JavaScript, Spatial Audio, 3D Hitbox Systems
 - **Highlights**: Zero-install browser virtual reality boxing experience, responsive glove collision detection, dynamic opponent state machines, and spatial 3D audio feedback.
+
+### 9. [RIT WebXR Campus Tour](https://hkhearts.github.io/RIT-XR-R-D-Center/) — Interactive 3D Spatial Campus
+- **Category**: `WebXR / Spatial Computing` | **Center**: [RIT XR R&D Center](https://hkhearts.github.io/RIT-XR-R-D-Center/)
+- **Live Deployment**: [hkhearts.github.io/RIT-XR-R-D-Center](https://hkhearts.github.io/RIT-XR-R-D-Center/)
+- **Tech Stack**: WebXR, Three.js, A-Frame, 3D Architectural Modeling, Spatial Navigation
+- **Highlights**: Interactive browser-native 3D virtual tour of the Ramco Institute of Technology campus, dynamic spatial points of interest, and WebXR architectural exploration.
 
 ---
 
@@ -201,7 +207,7 @@ npm run start
 - **GitHub**: [github.com/hkhearts](https://github.com/hkhearts)
 - **Itch.io**: [hkhearts.itch.io](https://hkhearts.itch.io)
 - **Portfolio**: [hk-s-portfolio.vercel.app](https://hk-s-portfolio.vercel.app)
-- **YouTube**: [Mind.Space.Evidence](https://youtube.com/@Mind.Space.Evidence.)
+- **YouTube**: [@mind_space_evidence](https://www.youtube.com/@mind_space_evidence)
 - **Location**: Tamil Nadu, India
 
 ---

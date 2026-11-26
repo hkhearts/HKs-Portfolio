@@ -46,7 +46,13 @@ export default function ProjectDetail({ params }: { params: Promise<{ slug: stri
         <div style={{ padding: "5rem 2.5rem 3rem", borderBottom: "var(--border)", background: "var(--bg)" }}>
           <Link href="/projects" className="hack-detail-back ie">← All Projects</Link>
           <div style={{ fontSize: ".75rem", fontWeight: 900, textTransform: "uppercase", letterSpacing: "2px", opacity: .45, marginBottom: ".5rem" }}>
-            {project.year} — {project.category} {project.associatedOrg ? `· [${project.associatedOrg}]` : ""}
+            {project.year} — {project.category} {project.associatedOrg ? (
+              project.associatedOrgUrl ? (
+                <> · [<a href={project.associatedOrgUrl} target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "underline" }}>{project.associatedOrg} ↗</a>]</>
+              ) : (
+                `· [${project.associatedOrg}]`
+              )
+            ) : ""}
           </div>
           <div style={{ fontSize: "clamp(2rem,6vw,4.5rem)", fontWeight: 900, textTransform: "uppercase", letterSpacing: "-.04em", lineHeight: .92, marginBottom: "1.5rem" }}>
             {project.name}
@@ -82,6 +88,11 @@ export default function ProjectDetail({ params }: { params: Promise<{ slug: stri
             {project.demo && (
               <a href={project.demo} target="_blank" rel="noopener noreferrer" className="contact-btn ie" style={{ textDecoration: "none" }}>
                 <span>Live Demo ↗</span>
+              </a>
+            )}
+            {project.associatedOrgUrl && project.associatedOrgUrl !== project.demo && (
+              <a href={project.associatedOrgUrl} target="_blank" rel="noopener noreferrer" className="contact-btn ie" style={{ textDecoration: "none" }}>
+                <span>{project.associatedOrg || "R&D Center"} ↗</span>
               </a>
             )}
           </div>

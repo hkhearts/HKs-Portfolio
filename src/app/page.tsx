@@ -223,28 +223,44 @@ export default function Home() {
       </section>
 
       {/* EXPERIENCE */}
-      <div className="section-title-bar reveal-left bordered-top" id="experience">Experience &amp; Internships</div>
+      <div className="section-title-bar reveal-left bordered-top" id="experience">Professional Experience</div>
       <div className="timeline-grid reveal-left">
         {internships.map((it, i) => (
           <div className="timeline-item ie" key={i}>
-            <div className="t-role">
-              {it.title}
-              {it.link && (
-                <a href={it.link} target="_blank" rel="noopener noreferrer"
-                  style={{ marginLeft: "8px", textDecoration: "none", color: "var(--red)", fontSize: ".8rem", fontWeight: 900 }}>
-                  ↗ Offer Letter
-                </a>
+            <div className="t-role" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: ".5rem" }}>
+              <span>
+                {it.title}
+                {it.link && (
+                  <a href={it.link} target="_blank" rel="noopener noreferrer"
+                    style={{ marginLeft: "10px", textDecoration: "none", color: "var(--red)", fontSize: ".8rem", fontWeight: 900 }}>
+                    ↗ Offer Letter
+                  </a>
+                )}
+              </span>
+              {it.employmentType && (
+                <span style={{ fontSize: ".65rem", fontWeight: 900, textTransform: "uppercase", letterSpacing: "1px", padding: ".2rem .55rem", border: "1.5px solid currentColor", opacity: .7 }}>
+                  {it.employmentType}
+                </span>
               )}
             </div>
             <div className="t-company">{it.org}</div>
             <div className="t-meta">{it.from} → {it.to} · {it.location} · {it.mode}</div>
-            {it.description && <div className="t-desc">{it.description}</div>}
+            {it.description && <div className="t-desc" style={{ marginBottom: ".75rem" }}>{it.description}</div>}
             {it.highlights && it.highlights.length > 0 && (
               <ul className="timeline-highlights">
                 {it.highlights.map((h, hIdx) => (
                   <li key={hIdx}>{h}</li>
                 ))}
               </ul>
+            )}
+            {it.technologies && it.technologies.length > 0 && (
+              <div style={{ display: "flex", flexWrap: "wrap", gap: ".35rem", marginTop: ".9rem" }}>
+                {it.technologies.map(t => (
+                  <span key={t} style={{ fontSize: ".65rem", fontWeight: 800, padding: ".2rem .5rem", border: "1.5px solid var(--text)", textTransform: "uppercase", letterSpacing: ".5px", background: "rgba(255,255,255,.6)" }}>
+                    {t}
+                  </span>
+                ))}
+              </div>
             )}
             {it.connectedProjects && it.connectedProjects.length > 0 && (
               <div className="exp-connected-wrap">

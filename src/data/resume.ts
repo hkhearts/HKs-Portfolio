@@ -30,9 +30,9 @@ export const education = [
 ];
 
 export const roles = [
+  { role: "Forward Deployed Engineer", company: "TRUSTGRID.AI", desc: "Enterprise AI solutions, digital infrastructure, web automation & serverless integrations." },
   { role: "Junior Developer", company: "4Friends", desc: "Unity game development, commercial mobile games, procedural systems & industrial XR." },
-  { role: "Student Lead", company: "RIT XR R&D Center", desc: "Spatial computing, WebXR campus tour, indoor navigation & 3D environments." },
-  { role: "Chief Software Architect", company: "Folonite", desc: "Architecture for neurotechnology and interactive real-time systems." },
+  { role: "Chief Software Architect", company: "Folonite", desc: "Component-based frontend framework (Folonite.js) & XR digital twins for neural computing." },
 ];
 
 export interface AssociatedProjectLink {
@@ -43,6 +43,7 @@ export interface AssociatedProjectLink {
 export interface Internship {
   title: string;
   org: string;
+  employmentType?: string;
   location: string;
   from: string;
   to: string;
@@ -50,24 +51,53 @@ export interface Internship {
   link?: string;
   description?: string;
   highlights?: string[];
+  technologies?: string[];
   connectedProjects?: AssociatedProjectLink[];
 }
 
 export const internships: Internship[] = [
   {
+    title: "Forward Deployed Engineer",
+    org: "TRUSTGRID.AI",
+    employmentType: "Full-time",
+    location: "Bengaluru, Karnataka, India",
+    from: "Nov 2026",
+    to: "Present",
+    mode: "Hybrid",
+    description: "Working as a Forward Deployed Engineer on AI-driven software solutions, enterprise integrations, digital infrastructure, automation and intelligent systems.",
+    highlights: [
+      "Engineered enterprise software solutions and digital presence infrastructure using MERN stack and serverless Vercel Functions.",
+      "Built a LinkedIn lead extraction browser extension using JavaScript, Playwright, and web mining, collecting 6,438 professional leads across solar, EV, wind, and clean energy domains.",
+      "Configured end-to-end JIRA automation and Google Sheets data pipelines for Virya Cleantech's digital presence with serverless deployment.",
+      "Developed robust API integrations, CMS pipelines, and web automation workflows ensuring enterprise reliability and data accuracy.",
+    ],
+    technologies: [
+      "MERN Stack", "Playwright", "Vercel Functions", "Serverless", "JavaScript", "Python", "JIRA Automation", "Google APIs", "Web Mining", "Data Pipelines"
+    ],
+    connectedProjects: [
+      { name: "Modular Batteries", slug: "modular-batteries" },
+      { name: "TyreVision", slug: "tyrevision" },
+    ],
+  },
+  {
     title: "Junior Developer",
     org: "4Friends",
+    employmentType: "Studio",
     location: "Studio / Hybrid",
     from: "Jun 2025",
     to: "Jul 2026",
     mode: "Professional",
-    description: "Developed commercial and internal games and interactive 3D applications, spanning gameplay mechanics, procedural generation, rendering optimization, and industrial XR simulations.",
+    description: "Worked as a Junior Developer on game development and interactive applications, contributing to multiple game projects, procedural systems, and gameplay architecture.",
     highlights: [
-      "Engineered core gameplay mechanics, physics interactions, and player controllers in Unity and C#.",
-      "Developed procedural map generation systems and procedural audio generation algorithms for dynamic replayability.",
-      "Implemented aggressive object culling and graphics optimizations sustaining high framerates across mobile and PC platforms.",
-      "Contributed to commercial game development including 'Doodle Drive' released on Google Play Store by FourFriends Interactive.",
-      "Modeled 3D game assets in Blender and built interactive training scenarios for Industrial Disaster Management XR.",
+      "Auto Rickshaw Game: Engineered procedural map generation, procedural dynamic audio synthesis, and distance-based object culling in Unity/C#.",
+      "Hoppy / Doodle Drive: Contributed to commercial 2D mobile game development released on Google Play Store by FourFriends Interactive.",
+      "Car Washing Simulator: Developed simulation mechanics, procedural dirt masks, vertex-paint cleaning shaders, and pressurized water physics.",
+      "Steam Farming Game: Contributed to 3D PC farming game systems and modeled handcrafted 3D agricultural assets in Blender.",
+      "Top-Down Shooter (Shooting Shougun): Developed weapon systems (shotgun, pistol, AK-47), manual/auto firing modes, and Vulkan mobile optimization.",
+      "Industrial Disaster Management XR: Developed an immersive XR hazard simulation application for industrial disaster response and emergency training.",
+    ],
+    technologies: [
+      "Unity", "C#", "Gameplay Programming", "Procedural Generation", "Procedural Audio", "Object Culling", "3D Asset Development", "Blender", "Game Optimization", "Interactive Systems"
     ],
     connectedProjects: [
       { name: "Auto Rickshaw Game", slug: "auto-rickshaw-game" },
@@ -81,16 +111,21 @@ export const internships: Internship[] = [
   {
     title: "XR Development Intern",
     org: "Sairam Incubator Innovation Center",
-    location: "Chennai",
+    employmentType: "Internship",
+    location: "Chennai, Tamil Nadu, India",
     from: "Jun 2025",
     to: "Jul 2025",
     mode: "Offline",
     link: "/experience/Sairam/IMG_20241025_0001.pdf",
-    description: "Developed Oculus Quest applications using Unity, C#, Meta XR SDK, and XR Interaction Toolkit with an emphasis on immersive UX and runtime efficiency.",
+    description: "Developed immersive XR applications for Oculus Quest using Unity and modern XR development technologies with an emphasis on immersive UX and runtime efficiency.",
     highlights: [
       "Engineered Oculus Quest applications using Unity, C#, Meta XR SDK, and XR Interaction Toolkit.",
-      "Developed realistic fluid simulations for a VR Color Sorting application using Shader Graph and real-time physics.",
-      "Optimized runtime performance sustaining a stable 72 FPS in VR, delivering smooth motion and preventing simulation sickness.",
+      "Developed immersive user experiences incorporating hand-tracking, spatial interaction, and responsive controller inputs.",
+      "Created realistic fluid simulations for a VR Color Sorting application using Shader Graph and real-time physics.",
+      "Optimized VR runtime performance, sustaining a stable 72 FPS for motion comfort and immersion.",
+    ],
+    technologies: [
+      "Unity", "C#", "Meta XR SDK", "XR Interaction Toolkit", "Oculus Quest", "Shader Graph", "Real-Time Physics", "VR Optimization"
     ],
     connectedProjects: [
       { name: "Calm Court VR", slug: "calm-court-vr" },
@@ -98,69 +133,49 @@ export const internships: Internship[] = [
     ],
   },
   {
+    title: "Chief Software Architect",
+    org: "Folonite",
+    employmentType: "Full-time",
+    location: "Rajapalayam, Tamil Nadu, India",
+    from: "Jun 2024",
+    to: "May 2025",
+    mode: "Hybrid",
+    description: "Led the technical team at Folonite, heading frontend framework engineering (Folonite.js) and developing XR Digital Twin systems for Neural Computing applications.",
+    highlights: [
+      "Technical Leadership: Led technical direction, framework architecture, and cross-functional team coordination.",
+      "Folonite.js Framework: Architected and contributed to Folonite.js, an ultra-lightweight component-based frontend development framework.",
+      "XR Digital Twin Systems: Developed immersive XR Digital Twin systems for Neural Computing applications, merging spatial computing with live 3D telemetry.",
+      "Interactive Systems: Engineered reactive state management, modular component lifecycles, and real-time interactive 3D data visualizations.",
+    ],
+    technologies: [
+      "Folonite.js", "Technical Leadership", "Frontend Framework Development", "Component-Based Architecture", "XR", "Digital Twin", "Neural Computing", "Interactive 3D", "Spatial Computing", "JavaScript"
+    ],
+    connectedProjects: [
+      { name: "Real-Time Home Digital Twin", slug: "real-time-home-digital-twin" },
+      { name: "Energy Race — Digital Twin", slug: "energy-race-digital-twin" },
+    ],
+  },
+  {
     title: "Game Developer Intern",
     org: "Magnion Technology",
+    employmentType: "Internship",
     location: "Onsite",
     from: "Mar 2024",
     to: "Jul 2024",
     mode: "Offline",
     link: "/experience/Magnion/Hari Krishnan.pdf",
-    description: "Developed a 2D top-down cave runner in Unity with custom animations, procedural cave structures, and cinematic storytelling.",
+    description: "Developed a 2D top-down cave runner using Unity, with gameplay, animation, cave environments and cutscenes.",
     highlights: [
       "Developed 2D top-down cave runner gameplay mechanics, collision handling, and dynamic camera triggers in Unity.",
-      "Designed and animated character sprites using Aseprite and orchestrated in-engine cutscenes.",
-      "Collaborated on game design and atmospheric story writing inspired by subterranean rescue motifs.",
+      "Created character sprites and animations using Aseprite and orchestrated in-engine cutscenes.",
+      "Built the subterranean cave system and contributed to game design and narrative story writing inspired by atmospheric cave-rescue concepts.",
+    ],
+    technologies: [
+      "Unity", "2D Game Development", "Aseprite", "2D Animation", "Cutscenes", "Game Design", "Environment Development", "Gameplay Development"
     ],
     connectedProjects: [
       { name: "2D Cave Runner", slug: "cave-runner" },
     ],
-  },
-  {
-    title: "Student Lead / Intern — R&D Center",
-    org: "RIT XR R&D Center",
-    location: "RIT Campus",
-    from: "Jun 2025",
-    to: "Present",
-    mode: "Offline",
-    description: "Spatial computing research, campus-scale WebXR experiences, indoor spatial anchor navigation, and student developer workshops.",
-    highlights: [
-      "Architected the RIT WebXR interactive campus tour providing browser-based 3D spatial exploration.",
-      "Engineered indoor navigation systems using spatial anchors and real-time pathfinding in Unity.",
-      "Conducted hands-on technical workshops on SketchUp Pro, AR development, and spatial computing.",
-    ],
-    connectedProjects: [
-      { name: "RIT WebXR Campus Tour", slug: "rit-webxr-tour" },
-      { name: "Indoor Navigation — Spatial Anchoring", slug: "indoor-navigation-spatial-anchors" },
-      { name: "Unity Indoor Navigation System", slug: "unity-indoor-navigation" },
-      { name: "AR VR Lab Design", slug: "ar-vr-lab" },
-    ],
-  },
-  {
-    title: "Automation Developer",
-    org: "The Ramco Cements Ltd",
-    location: "Ariyalur",
-    from: "Apr 2025",
-    to: "Apr 2025",
-    mode: "Offline",
-    description: "Industrial plant automation and software workflow integrations.",
-  },
-  {
-    title: "Java Developer Intern",
-    org: "ShadowFox",
-    location: "Remote",
-    from: "Dec 2024",
-    to: "Dec 2024",
-    mode: "Online",
-    description: "Object-oriented backend services and algorithmic logic.",
-  },
-  {
-    title: "Python Developer Intern",
-    org: "CodSoft",
-    location: "Remote",
-    from: "Oct 2023",
-    to: "Nov 2023",
-    mode: "Online",
-    description: "Python application programming and data manipulation scripts.",
   },
 ];
 

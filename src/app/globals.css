@@ -408,6 +408,10 @@ body { font-family: var(--font-space-grotesk), sans-serif; background: var(--bg)
 
 /* ── TIMELINE BORDER FIX ── */
 .timeline-grid { border-left: var(--border); border-right: var(--border); }
+.timeline-item:last-child:nth-child(odd) {
+  grid-column: span 2;
+  border-right: none;
+}
 
 /* ── HACK TABLE BORDER FIX ── */
 .hack-table { border-left: var(--border); border-right: var(--border); }

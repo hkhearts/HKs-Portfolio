@@ -82,7 +82,7 @@ export default function HackathonDetail({ params }: { params: Promise<{ slug: st
         </div>
 
         <footer className="footer">
-          <div>© 2025 Hari Krishnan C</div>
+          <div>© 2026 Hari Krishnan C · XR &amp; Game Developer</div>
           <Link href="/" style={{textDecoration:"none",color:"inherit"}}>← Portfolio</Link>
         </footer>
       </div>

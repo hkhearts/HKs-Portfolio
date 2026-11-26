@@ -2,8 +2,8 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import {
-  personalInfo, education, roles, internships,
-  coreSkills, flagshipProjects, allProjects,
+  personalInfo, education, internships,
+  skillCategories, flagshipProjects, allProjects,
   certificates, hackathonDetails, stats, extraCurricular,
 } from "@/data/resume";
 
@@ -41,40 +41,54 @@ export default function Home() {
   }, []);
 
   const statsx4 = [...stats, ...stats, ...stats, ...stats];
-  const flagColors = ["blue","red","black","blue"] as const;
-  const topHacks = hackathonDetails.filter(h => h.award === "Winner" || h.award.includes("Place") || h.award === "Finalist").slice(0,6);
+  const flagColors = ["blue", "red", "black", "red", "blue", "black"] as const;
+  const topHacks = hackathonDetails.slice(0, 6);
+  const featuredCerts = certificates.slice(0, 6);
 
   return (
     <>
       <div id="custom-cursor" ref={cursorRef} />
 
-      {/* NAV */}
+      {/* HEADER / NAVIGATION */}
       <header className="header ie">
-        <div className="header-logo">HK Hearts</div>
+        <Link href="/" className="header-logo ie" style={{ textDecoration: "none", color: "inherit" }}>
+          HK Hearts
+        </Link>
         <nav className="header-nav">
-          <a href="#work"       className="ie">Work</a>
-          <Link href="/projects"   className="ie">Projects</Link>
-          <Link href="/hackathons" className="ie">Hackathons</Link>
+          <a href="#about" className="ie">About</a>
+          <a href="#work" className="ie">Work</a>
+          <Link href="/projects" className="ie">Projects</Link>
+          <a href="#experience" className="ie">Experience</a>
+          <a href="#skills" className="ie">Skills</a>
           <a href="#certificates" className="ie">Certs</a>
-          <a href="#contact"    className="ie">Contact</a>
+          <a href="#contact" className="ie">Contact</a>
           <a href="/resume/Hari_Krishnan_C_Resume.pdf" target="_blank" rel="noopener noreferrer" className="ie resume-link">Resume</a>
         </nav>
-        <div style={{fontSize:".8rem",fontWeight:700,opacity:.5,textTransform:"uppercase",letterSpacing:"1px"}}>{personalInfo.location}</div>
+        <div style={{ fontSize: ".8rem", fontWeight: 700, opacity: .5, textTransform: "uppercase", letterSpacing: "1px" }}>
+          {personalInfo.location}
+        </div>
       </header>
 
-      {/* HERO — mobile: portrait fills screen, text overlays on scroll */}
+      {/* HERO */}
       <section className="hero">
         <div className="hero-main">
           <img src="/hero.png" alt="Hari Krishnan Portrait" className="portrait-img ie" />
           <div className="hero-content">
-            <h1 className="hero-title ie">Building<br />Immersive<br /><span>Futures</span></h1>
+            <h1 className="hero-title ie">Building<br />Immersive<br /><span>Worlds.</span></h1>
             <p className="hero-tagline ie">{personalInfo.tagline}</p>
             <div className="hero-badges">
-              {personalInfo.roles.map(r => <span className="hero-badge ie" key={r}>{r}</span>)}
+              {personalInfo.roles.map(r => (
+                <span className="hero-badge ie" key={r}>{r}</span>
+              ))}
+            </div>
+            <div className="hero-actions">
+              <a href="#work" className="hero-action-btn primary ie">Explore Projects ↓</a>
+              <Link href="/resume" className="hero-action-btn ie">View Resume ↗</Link>
+              <a href="#contact" className="hero-action-btn ie">Contact Me →</a>
             </div>
           </div>
         </div>
-        <a href="#work" className="scroll-cta ie">Explore Portfolio ↓</a>
+        <a href="#about" className="scroll-cta ie">Explore Developer Profile ↓</a>
       </section>
 
       {/* STATS TICKER */}
@@ -89,26 +103,81 @@ export default function Home() {
         </div>
       </div>
 
+      {/* ABOUT / DEVELOPER PROFILE */}
+      <div className="section-title-bar reveal-left" id="about">Developer Profile</div>
+      <section className="about-grid reveal-left">
+        <div className="about-main">
+          <div className="about-lead ie">
+            {personalInfo.summary}
+          </div>
+          <p className="about-body ie">
+            {personalInfo.about}
+          </p>
+          <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", marginTop: ".5rem" }}>
+            <a href="#work" className="hero-action-btn primary ie">View Flagship Work ↓</a>
+            <a href={personalInfo.itch} target="_blank" rel="noopener noreferrer" className="hero-action-btn ie">Itch.io Games ↗</a>
+            <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" className="hero-action-btn ie">GitHub Repos ↗</a>
+          </div>
+        </div>
+        <div className="about-sidebar">
+          <div className="about-spec-list">
+            <div className="about-spec-item">
+              <div className="about-spec-label">Core Specialization</div>
+              <div className="about-spec-val">XR, AR/VR &amp; Game Development</div>
+            </div>
+            <div className="about-spec-item">
+              <div className="about-spec-label">Primary Stack</div>
+              <div className="about-spec-val">Unity 3D · C# · Meta XR SDK · AR Foundation</div>
+            </div>
+            <div className="about-spec-item">
+              <div className="about-spec-label">Hardware &amp; Target</div>
+              <div className="about-spec-val">Meta Quest 3 · Mobile AR · Multi-Monitor Simulators</div>
+            </div>
+            <div className="about-spec-item">
+              <div className="about-spec-label">Performance Benchmark</div>
+              <div className="about-spec-val">Sustained 72 FPS Standalone VR Runtime</div>
+            </div>
+            <div className="about-spec-item">
+              <div className="about-spec-label">Academics</div>
+              <div className="about-spec-val">B.E. Computer Science &amp; Engg · CGPA 8.41</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* FLAGSHIP PROJECTS */}
-      <div className="section-title-bar reveal-right" id="work">Featured Projects</div>
+      <div className="section-title-bar reveal-right" id="work">Featured Projects — XR &amp; Game Dev</div>
       <div className="flagship-grid reveal-right">
         {flagshipProjects.map((p, i) => (
-          <Link key={p.slug} href={`/projects/${p.slug}`}
-            className={`flagship-cell ie ${flagColors[i % 4]} ${i < 2 ? "big" : ""}`}>
+          <div key={p.slug} className={`flagship-cell ie ${flagColors[i % 6]} ${i < 2 ? "big" : ""}`}>
             <div className="flagship-cell-inner">
-              <div className="flagship-num">0{i+1}</div>
-              <div className="flagship-name">{p.name}</div>
+              <div className="flagship-num">0{i+1} · {p.year} — {p.category}</div>
+              <Link href={`/projects/${p.slug}`} style={{ textDecoration: "none", color: "inherit" }}>
+                <div className="flagship-name">{p.name}</div>
+              </Link>
               <div className="flagship-desc">{p.description}</div>
               <div className="flagship-tech">
-                {p.tech.split(", ").map(t => <span className="flagship-tag" key={t}>{t}</span>)}
+                {p.tech.split(", ").map(t => (
+                  <span className="flagship-tag" key={t}>{t}</span>
+                ))}
               </div>
-              {p.repo && (
-                <div style={{marginTop:".75rem",fontSize:".7rem",fontWeight:900,opacity:.6,letterSpacing:"1px",textTransform:"uppercase"}}>
-                  GitHub ↗
-                </div>
-              )}
+              <div className="flagship-links">
+                <Link href={`/projects/${p.slug}`} className="flagship-link-btn ie">
+                  <span>Details ↗</span>
+                </Link>
+                {p.itch && (
+                  <a href={p.itch} target="_blank" rel="noopener noreferrer" className="flagship-link-btn ie">
+                    <span>Itch.io ↗</span>
+                  </a>
+                )}
+                {p.repo && (
+                  <a href={p.repo} target="_blank" rel="noopener noreferrer" className="flagship-link-btn ie">
+                    <span>GitHub ↗</span>
+                  </a>
+                )}
+              </div>
             </div>
-          </Link>
+          </div>
         ))}
       </div>
 
@@ -119,99 +188,105 @@ export default function Home() {
           <div className="rope-line" />
           <div className="clothesline-scroll">
             {allProjects.map((p, i) => (
-              <Link href={`/projects/${p.slug}`} key={p.slug} style={{textDecoration:"none",color:"inherit"}}>
+              <Link href={`/projects/${p.slug}`} key={p.slug} style={{ textDecoration: "none", color: "inherit" }}>
                 <article className="cloth-card ie">
                   <div className="cloth-pin" />
                   <div className="cloth-year">{p.year} — {p.category}</div>
                   <div className="cloth-title">{p.name}</div>
                   <div className="cloth-desc">{p.description}</div>
                   <div className="cloth-tags">
-                    {p.tech.split(", ").slice(0,3).map(t => <span className="cloth-tag" key={t}>{t}</span>)}
+                    {p.tech.split(", ").slice(0, 3).map(t => (
+                      <span className="cloth-tag" key={t}>{t}</span>
+                    ))}
                   </div>
-                  <div className="cloth-num">{String(i+1).padStart(2,"0")}</div>
+                  <div className="cloth-num">{String(i+1).padStart(2, "0")}</div>
                 </article>
               </Link>
             ))}
           </div>
         </div>
-        <div style={{padding:"1rem 2.5rem",borderTop:"var(--border)",display:"flex",justifyContent:"flex-end"}}>
-          <Link href="/projects" className="contact-btn ie" style={{textDecoration:"none"}}>
-            <span>View All Projects →</span>
+        <div style={{ padding: "1rem 2.5rem", borderTop: "var(--border)", display: "flex", justifyContent: "flex-end" }}>
+          <Link href="/projects" className="contact-btn ie" style={{ textDecoration: "none" }}>
+            <span>View All {allProjects.length} Projects →</span>
           </Link>
         </div>
       </section>
 
-      {/* EDUCATION */}
-      <div className="section-title-bar reveal-right">Education</div>
-      <div className="grid-3 reveal-right">
-        {education.map((e, i) => (
-          <div key={i} className={`gcell ie ${["black","red","blue"][i%3]}`}>
-            <div className="gcell-inner">
-              <div className="gcell-title" style={{fontSize:"1.4rem"}}>{e.degree}</div>
-              <div className="gcell-desc">{e.institution}<br/>{e.score} · {e.duration}</div>
-            </div>
-          </div>
-        ))}
-      </div>
-
       {/* EXPERIENCE */}
-      <div className="section-title-bar reveal-left bordered-top" id="experience">Experience</div>
+      <div className="section-title-bar reveal-left bordered-top" id="experience">Experience &amp; Internships</div>
       <div className="timeline-grid reveal-left">
         {internships.map((it, i) => (
           <div className="timeline-item ie" key={i}>
             <div className="t-role">
               {it.title}
-              {(it as any).link && (
-                <a href={(it as any).link} target="_blank" rel="noopener noreferrer" style={{marginLeft:"8px",textDecoration:"none",color:"var(--red)",fontSize:".8rem"}}>
-                  ↗
+              {it.link && (
+                <a href={it.link} target="_blank" rel="noopener noreferrer"
+                  style={{ marginLeft: "8px", textDecoration: "none", color: "var(--red)", fontSize: ".8rem", fontWeight: 900 }}>
+                  ↗ Offer Letter
                 </a>
               )}
             </div>
             <div className="t-company">{it.org}</div>
-            <div className="t-meta">{it.from} → {it.to} · {it.mode}</div>
-            <div className="t-desc">{it.location}</div>
+            <div className="t-meta">{it.from} → {it.to} · {it.location} · {it.mode}</div>
+            {it.description && <div className="t-desc">{it.description}</div>}
+            {it.highlights && it.highlights.length > 0 && (
+              <ul className="timeline-highlights">
+                {it.highlights.map((h, hIdx) => (
+                  <li key={hIdx}>{h}</li>
+                ))}
+              </ul>
+            )}
           </div>
         ))}
       </div>
 
-      {/* ROLES */}
-      <div className="section-title-bar reveal-right">Roles</div>
+      {/* EDUCATION */}
+      <div className="section-title-bar reveal-right">Education</div>
       <div className="grid-3 reveal-right">
-        {roles.map((r, i) => (
-          <div key={i} className={`gcell ie ${["red","blue","black"][i%3]}`}>
+        {education.map((e, i) => (
+          <div key={i} className={`gcell ie ${["black", "red", "blue"][i % 3]}`}>
             <div className="gcell-inner">
-              <div className="gcell-title" style={{fontSize:"1.4rem"}}>{r.role}</div>
-              <div className="gcell-desc">{r.company}<br/><span style={{opacity:.65,fontSize:".85rem"}}>{r.desc}</span></div>
+              <div className="gcell-title" style={{ fontSize: "1.4rem" }}>{e.degree}</div>
+              <div className="gcell-desc">{e.institution}<br />{e.score} · {e.duration}</div>
             </div>
           </div>
         ))}
       </div>
 
-      {/* SKILLS */}
+      {/* SKILLS SECTION */}
       <div className="section-title-bar reveal-up" id="skills">Technical Arsenal</div>
-      <div className="skills-grid reveal-up">
-        {coreSkills.map(sk => (
-          <div className="skill-tag ie" key={sk}><span>{sk}</span></div>
+      <div className="skills-cat-grid reveal-up">
+        {skillCategories.map((cat, i) => (
+          <div key={i} className="skills-cat-block ie">
+            <div className="skills-cat-title">{cat.title}</div>
+            <div className="skills-pill-wrap">
+              {cat.skills.map(sk => (
+                <span className="skills-pill ie" key={sk}>{sk}</span>
+              ))}
+            </div>
+          </div>
         ))}
       </div>
 
-      {/* HACKATHONS PREVIEW */}
+      {/* HACKATHONS & HONORS PREVIEW */}
       <div className="section-title-bar reveal-right" id="hackathons">
-        Hackathon Chronicle
-        <Link href="/hackathons" style={{marginLeft:"2rem",fontSize:"1rem",fontWeight:700,textDecoration:"none",color:"var(--red)",letterSpacing:"1px",textTransform:"uppercase"}}>
+        Honors &amp; Hackathon Chronicle
+        <Link href="/hackathons" style={{ marginLeft: "2rem", fontSize: "1rem", fontWeight: 700, textDecoration: "none", color: "var(--red)", letterSpacing: "1px", textTransform: "uppercase" }}>
           View All →
         </Link>
       </div>
       <div className="hack-table reveal-right">
         <div className="hack-header">
-          <span>Event</span><span>Organiser</span><span>Year</span><span style={{textAlign:"right"}}>Result</span>
+          <span>Event</span><span>Organiser</span><span>Year</span><span style={{ textAlign: "right" }}>Result</span>
         </div>
         {topHacks.map((h, i) => (
           <Link key={i} href={`/hackathons/${h.slug}`} className="hack-row clickable ie">
             <div className="hack-name">{h.name} ↗</div>
             <div className="hack-org">{h.organizer}</div>
             <div className="hack-year">{h.year}</div>
-            <div className={`hack-award ${h.award==="Winner"||h.award.includes("Place")?"winner":h.award==="Finalist"?"finalist":""}`}>{h.award}</div>
+            <div className={`hack-award ${h.award.includes("Runner") || h.award.includes("1st") || h.award === "First Place" ? "winner" : h.award === "Finalist" ? "finalist" : ""}`}>
+              {h.award}
+            </div>
           </Link>
         ))}
       </div>
@@ -219,9 +294,12 @@ export default function Home() {
       {/* CERTIFICATES PREVIEW */}
       <div className="section-title-bar reveal-left" id="certificates">
         Certifications
+        <Link href="/certificates" style={{ marginLeft: "2rem", fontSize: "1rem", fontWeight: 700, textDecoration: "none", color: "var(--blue)", letterSpacing: "1px", textTransform: "uppercase" }}>
+          View All ({certificates.length}) →
+        </Link>
       </div>
       <div className="cert-grid reveal-left">
-        {certificates.map((c, i) => (
+        {featuredCerts.map((c, i) => (
           <div key={i} className="cert-card ie">
             <div className="cert-img-wrap">
               <img src={`/certificates/${c.folder}/${c.file}`} alt={c.name} loading="lazy" />
@@ -229,6 +307,7 @@ export default function Home() {
             <div className="cert-info">
               <div className="cert-name">{c.name}</div>
               <div className="cert-issuer">{c.issuer} · {c.year}</div>
+              {c.grade && <div className="cert-grade">{c.grade}</div>}
             </div>
           </div>
         ))}
@@ -238,11 +317,15 @@ export default function Home() {
       <div className="section-title-bar reveal-right">Beyond Code</div>
       <div className="grid-4 reveal-right">
         {extraCurricular.map((ec, i) => (
-          <div key={i} className={`gcell ie ${["red","blue","black","red"][i%4]}`}>
+          <div key={i} className={`gcell ie ${["red", "blue", "black", "red"][i % 4]}`}>
             <div className="gcell-inner">
-              <div className="gcell-title" style={{fontSize:"1.3rem"}}>{ec.domain}</div>
-              <div className="gcell-desc">{ec.activities.slice(0,2).join(" · ")}</div>
-              {ec.achievements.length > 0 && <div style={{fontSize:".75rem",marginTop:".5rem",opacity:.7,fontWeight:700}}>{ec.achievements[0]}</div>}
+              <div className="gcell-title" style={{ fontSize: "1.3rem" }}>{ec.domain}</div>
+              <div className="gcell-desc">{ec.activities.slice(0, 2).join(" · ")}</div>
+              {ec.achievements.length > 0 && (
+                <div style={{ fontSize: ".75rem", marginTop: ".5rem", opacity: .7, fontWeight: 700 }}>
+                  {ec.achievements[0]}
+                </div>
+              )}
             </div>
           </div>
         ))}
@@ -254,13 +337,15 @@ export default function Home() {
         <div className="contact-row">
           <a href={`mailto:${personalInfo.email}`} className="contact-btn ie"><span>Email</span></a>
           <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" className="contact-btn ie"><span>GitHub</span></a>
+          <a href={personalInfo.itch} target="_blank" rel="noopener noreferrer" className="contact-btn ie"><span>Itch.io</span></a>
           <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" className="contact-btn blue-btn ie"><span>LinkedIn</span></a>
+          <a href={personalInfo.youtube} target="_blank" rel="noopener noreferrer" className="contact-btn ie"><span>YouTube</span></a>
           <a href={`tel:${personalInfo.phone}`} className="contact-btn ie"><span>Call</span></a>
         </div>
       </section>
 
       <footer className="footer">
-        <div>© 2025 Hari Krishnan C</div>
+        <div>© 2026 Hari Krishnan C · XR &amp; Game Developer</div>
         <div>Sivakasi &amp; Rajapalayam, Tamil Nadu</div>
       </footer>
     </>

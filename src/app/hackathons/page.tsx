@@ -95,7 +95,7 @@ export default function HackathonsPage() {
         })}
 
         <footer className="footer">
-          <div>© 2025 Hari Krishnan C · {hackathonDetails.length} Hackathons</div>
+          <div>© 2026 Hari Krishnan C · {hackathonDetails.length} Hackathons</div>
           <Link href="/" style={{textDecoration:"none",color:"inherit"}}>← Portfolio</Link>
         </footer>
       </div>

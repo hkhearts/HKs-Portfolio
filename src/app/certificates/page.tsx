@@ -25,14 +25,15 @@ export default function CertificatesPage() {
       <header className="header ie">
         <Link href="/" className="header-logo ie" style={{textDecoration:"none",color:"inherit"}}>HK Hearts</Link>
         <nav className="header-nav">
-          <Link href="/" className="ie">← Back</Link>
+          <Link href="/" className="ie">← Home</Link>
+          <Link href="/projects" className="ie">Projects</Link>
           <a href="/resume/Hari_Krishnan_C_Resume.pdf" target="_blank" rel="noopener noreferrer" className="ie resume-link">Resume</a>
         </nav>
         <div style={{fontSize:".8rem",fontWeight:700,opacity:.5,textTransform:"uppercase",letterSpacing:"1px"}}>Certifications</div>
       </header>
 
       <div style={{paddingTop:"72px"}}>
-        <div className="section-title-bar">Certificates &amp; Credentials</div>
+        <div className="section-title-bar">Verified Credentials &amp; Certifications — {certificates.length} Total</div>
 
         <div className="cert-grid">
           {certificates.map((c, i) => (
@@ -43,18 +44,14 @@ export default function CertificatesPage() {
               <div className="cert-info">
                 <div className="cert-name">{c.name}</div>
                 <div className="cert-issuer">{c.issuer} · {c.year}</div>
+                {c.grade && <div className="cert-grade">{c.grade}</div>}
               </div>
             </div>
           ))}
         </div>
 
-        <div className="section-title-bar" style={{borderTop:"var(--border)"}}>More Coming</div>
-        <div style={{padding:"3rem 2.5rem",borderBottom:"var(--border)",opacity:.5,fontWeight:500}}>
-          Upload your remaining certificates to the <code style={{background:"#e8e8e4",padding:".2rem .4rem"}}>public/certificates/</code> folder and they will appear here automatically.
-        </div>
-
         <footer className="footer">
-          <div>© 2025 Hari Krishnan C</div>
+          <div>© 2026 Hari Krishnan C · XR &amp; Game Developer</div>
           <Link href="/" style={{textDecoration:"none",color:"inherit"}}>← Portfolio</Link>
         </footer>
       </div>

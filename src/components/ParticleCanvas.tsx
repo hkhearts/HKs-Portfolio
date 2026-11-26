@@ -3,21 +3,26 @@ import { useRef, useMemo } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
+function seededRandom(seed: number) {
+  const x = Math.sin(seed) * 10000;
+  return x - Math.floor(x);
+}
+
 function Particles({ count = 600 }) {
   const mesh = useRef<THREE.Points>(null);
   const positions = useMemo(() => {
     const arr = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
-      arr[i * 3] = (Math.random() - 0.5) * 20;
-      arr[i * 3 + 1] = (Math.random() - 0.5) * 20;
-      arr[i * 3 + 2] = (Math.random() - 0.5) * 10;
+      arr[i * 3] = (seededRandom(i * 3 + 1) - 0.5) * 20;
+      arr[i * 3 + 1] = (seededRandom(i * 3 + 2) - 0.5) * 20;
+      arr[i * 3 + 2] = (seededRandom(i * 3 + 3) - 0.5) * 10;
     }
     return arr;
   }, [count]);
 
   const sizes = useMemo(() => {
     const arr = new Float32Array(count);
-    for (let i = 0; i < count; i++) arr[i] = Math.random() * 3 + 1;
+    for (let i = 0; i < count; i++) arr[i] = seededRandom(i + 1000) * 3 + 1;
     return arr;
   }, [count]);
 

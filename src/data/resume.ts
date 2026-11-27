@@ -56,6 +56,8 @@ export interface Internship {
 }
 
 export const internships: Internship[] = [
+  /*
+  // Commented out: TRUSTGRID.AI experience
   {
     title: "Forward Deployed Engineer",
     org: "TRUSTGRID.AI",
@@ -79,6 +81,7 @@ export const internships: Internship[] = [
       { name: "TyreVision", slug: "tyrevision" },
     ],
   },
+  */
   {
     title: "Junior Developer",
     org: "4Friends",

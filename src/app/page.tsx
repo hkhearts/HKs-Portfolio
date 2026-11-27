@@ -234,7 +234,10 @@ export default function Home() {
       {/* EXPERIENCE */}
       <div className="section-title-bar reveal-left bordered-top" id="experience">Professional Experience</div>
       <div className="timeline-grid reveal-left">
-        {internships.map((it, i) => (
+        {/* TRUSTGRID.AI experience commented out from the home page experience section */}
+        {internships
+          .filter((it) => it.org !== "TRUSTGRID.AI")
+          .map((it, i) => (
           <div className="timeline-item ie" key={i}>
             <div className="t-role" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: ".5rem" }}>
               <span>

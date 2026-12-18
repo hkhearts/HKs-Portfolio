@@ -34,7 +34,7 @@ export default function ProjectDetail({ params }: { params: Promise<{ slug: stri
         <nav className="header-nav">
           <Link href="/projects" className="ie">← All Projects</Link>
           <Link href="/hackathons" className="ie">Hackathons</Link>
-          <a href="/resume/Hari_Krishnan_C_Resume.pdf" target="_blank" rel="noopener noreferrer" className="ie resume-link">Resume</a>
+          <Link href="/resume" className="ie resume-link">Resume</Link>
         </nav>
         <div style={{ fontSize: ".8rem", fontWeight: 700, opacity: .5, textTransform: "uppercase", letterSpacing: "1px" }}>
           {project.year}

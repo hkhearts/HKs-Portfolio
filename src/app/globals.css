@@ -399,8 +399,8 @@ body { font-family: var(--font-space-grotesk), sans-serif; background: var(--bg)
 .hack-photo-cell:hover img, .hack-photo-cell:hover video { transform: scale(1.05); }
 
 /* RESUME PAGE */
-.resume-page { padding: 6rem 0 0; }
-.resume-frame { width: 100%; height: calc(100vh - 72px); border: none; }
+.resume-page { padding: 72px 0 0; }
+.resume-frame { width: 100%; height: calc(100vh - 180px); min-height: 600px; border: none; display: block; }
 
 /* ── SKILLS BORDER FIX ── */
 .skills-grid { border-left: var(--border); }

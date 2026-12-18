@@ -35,7 +35,7 @@ export default function ProjectsPage() {
           <Link href="/" className="ie">← Home</Link>
           <Link href="/hackathons" className="ie">Hackathons</Link>
           <Link href="/certificates" className="ie">Certs</Link>
-          <a href="/resume/Hari_Krishnan_C_Resume.pdf" target="_blank" rel="noopener noreferrer" className="ie resume-link">Resume</a>
+          <Link href="/resume" className="ie resume-link">Resume</Link>
         </nav>
         <div style={{ fontSize: ".8rem", fontWeight: 700, opacity: .5, textTransform: "uppercase", letterSpacing: "1px" }}>
           Projects

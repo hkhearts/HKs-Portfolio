@@ -62,7 +62,7 @@ export default function Home() {
           <a href="#skills" className="ie">Skills</a>
           <a href="#certificates" className="ie">Certs</a>
           <a href="#contact" className="ie">Contact</a>
-          <a href="/resume/Hari_Krishnan_C_Resume.pdf" target="_blank" rel="noopener noreferrer" className="ie resume-link">Resume</a>
+          <Link href="/resume" className="ie resume-link">Resume</Link>
         </nav>
         <div style={{ fontSize: ".8rem", fontWeight: 700, opacity: .5, textTransform: "uppercase", letterSpacing: "1px" }}>
           {personalInfo.location}
